@@ -11,6 +11,7 @@ Pour chaque besoin, on cherche d'abord une CLI complète et maintenue. On ne dé
 | GitHub : pull requests, Actions (runs, journaux), releases, API | `gh` (2.106.0, officiel GitHub) | `brew install gh` ; paquets Linux et Windows : cli.github.com | MCP GitHub (réponses JSON complètes) ; skills communautaires de `gh skill search` (non vérifiées, aucune officielle) | 2026-11-30 |
 | Jira (Cloud et auto-hébergé) : tickets, transitions, commentaires, sprints, epics, JQL | `jira` (jira-cli 1.7.0, ankitpokhrel, communautaire, Go, MIT) | binaire des releases GitHub (Linux, macOS, Windows) ; Homebrew, Nix, voir le wiki du projet | `acli` (CLI officielle Atlassian : Jira Cloud uniquement, l'instance de l'utilisateur est auto-hébergée) ; MCP Atlassian (Cloud, réponses JSON complètes) ; API REST avec `curl` (jeton à manipuler, JSON verbeux) ; skill officielle du dépôt `skills/jira-cli/SKILL.md` (bonne base de sécurité, pas d'économie de tokens, absente de la release 1.7.0) | 2026-12-01 |
 | Installer les skills du kit dans tout agent (hors catalogues Claude Code et Codex) | `install.sh` et `install.ps1` du kit : `git clone`, catalogue Claude Code depuis le clone, liens (jonctions sous Windows) vers `~/.agents/skills/` pour les autres agents ; aucune dépendance à une forge ; facultatifs : `gh skill` (GitHub CLI 2.106.0, préversion), `skills` (Vercel Labs, MIT, Node.js 22.20 ou plus) | voir README, section « Autres agents » | imposer `gh skill` (préversion ; demande GitHub CLI alors que `git` suffit) ; développement Rust maison (git et les CLI existantes couvrent le besoin) ; ai-blueprint (n'installe que son propre modèle de méthode) ; `agent-skills-cli` et `@syndicats/agent-skills` (communautaires, npm, sans avantage sur `skills`) | 2026-12-01 |
+| API Infomaniak : domaines, DNS, mail, kDrive, Public Cloud, Swiss Backup, VOD, streaming, newsletter, billetterie, kSuite, kChat | `ik` (ik-cli 0.1.0, développement maison, dépôt github.com/kallioli/ik-cli, MIT) | installeur des releases GitHub (Linux, macOS, Windows), voir README | pas de CLI officielle ; `infomaniak` 0.7.0 (peaktwilight, communautaire : centré sur le DNS, aucun commit depuis mars 2026, 19 pull requests sans réponse dont des correctifs de sécurité) ; `ik` 0.3.5 (VidGuiCode, communautaire : kSuite seulement, ni domaines ni DNS, absent de PyPI) ; `kdrive-cli` 0.1.0 (kilian-lm : kDrive seul, 3 commits) ; MCP Infomaniak (réponses JSON complètes, coûteuses) | 2026-12-15 |
 
 ## Notes par outil
 
@@ -67,6 +68,43 @@ sont décrites dans la PR 1 du dépôt zabctl).
 - Codes de sortie : 0 succès, 1 erreur de l'API, 2 usage ou valeur invalide (vérifiée avant tout
   appel), 3 configuration ou authentification,
   4 réseau ou HTTP, 5 objet introuvable.
+
+### ik (ik-cli)
+
+Client de l'API Infomaniak en Rust, écrit pour le kit et publié à part : github.com/kallioli/ik-cli
+(releases Linux, macOS et Windows produites par cargo-dist). Aucune CLI officielle n'existe ; les
+outils écartés n'ont été jugés que sur leur README et l'activité de leur dépôt, aucun n'a été
+exécuté.
+
+- État de la validation : la 0.1.0 n'a tourné qu'avec ses tests (faux serveur HTTP) et un jeton
+  factice contre l'API réelle (rejet attendu, code 3). Aucune commande n'a encore été vérifiée
+  avec un vrai jeton ; les chemins et les noms de champs viennent de la référence OpenAPI.
+- Configuration par variable d'environnement uniquement : `INFOMANIAK_TOKEN`, ou
+  `INFOMANIAK_<NOM>_TOKEN` avec `--profile <nom>`. Le jeton n'est jamais affiché.
+- Sortie TSV compacte par défaut, `--json` pour des objets JSON un par ligne, `--fields` pour
+  choisir les colonnes (chemins pointés pour les champs imbriqués). Chaque liste est bornée à
+  50 lignes ; un avertissement sur stderr signale une sortie tronquée et nomme les autres champs.
+- Catalogue embarqué (`ik ops search`, `ik ops show`) : les 1637 opérations de la référence
+  OpenAPI publiée sur developer.infomaniak.com, avec paramètres, champs du corps et champs de
+  la réponse, consultable sans jeton ni réseau. La référence ne décrit la réponse que pour 462
+  des 822 lectures, et ne donne pas les scopes.
+- Absents de la référence, donc du catalogue et des commandes : hébergement web, serveurs,
+  certificats, facturation, commandes. `ik get` les atteint si l'on connaît le chemin.
+- Chaque produit de la référence a des commandes de lecture. Les écritures dédiées se limitent
+  au DNS (`dns add|set|rm`), aux alias et aux redirections mail ; le reste passe par
+  `ik post|put|patch|delete`, avec `--dry-run` (champs secrets masqués).
+- Organisation : les listes kDrive, Public Cloud, Swiss Backup, radio et VOD exigent
+  `--account` (ou `IK_ACCOUNT`) ; `ik` refuse l'appel avant tout envoi (code 2).
+- Limite des listes : `ik` envoie le paramètre que l'opération documente (`per_page` ou
+  `limit`), aucun sinon. `/1/accounts` ignore `per_page`. Les listes de fichiers kDrive sont à
+  curseur : la suite s'obtient avec `-q cursor=...`, affiché sur stderr.
+- kChat est servi par un autre hôte, à donner dans `IK_KCHAT_URL` ; ses réponses n'ont pas
+  l'enveloppe `{result, data}`. La forme de l'URL et les colonnes par défaut ne viennent pas de
+  la référence : à vérifier.
+- Dates : les champs `*_at` sont des horodatages Unix, affichés en UTC (`2027-05-09T16:01Z`).
+- Proxy : `HTTPS_PROXY` est suivi, `NO_PROXY` ne l'est pas (limite de la bibliothèque HTTP).
+- Codes de sortie : 0 succès, 1 erreur de l'API, 2 usage, 3 configuration ou jeton (401
+  compris), 4 réseau, 5 introuvable (404, ou aucune opération dans le catalogue).
 
 ### glab
 
