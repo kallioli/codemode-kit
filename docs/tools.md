@@ -32,6 +32,10 @@ Vérifié sur la version 1.5.0 (aide et code source) :
 - Options supplémentaires : `--compress` (gzip avant chiffrement), `--kdf argon2id`.
 - La CLI Python stocke sa configuration dans `~/.config/ghostbit.toml` sur tous les systèmes,
   Windows compris ; le module PowerShell utilise `%APPDATA%\ghostbit\config.toml`.
+- Vérifié en réel le 2026-12-15 (1.5.0) : `uv tool install ghostbit-cli` installe aussi la CLI
+  (exécutables `gbit` et `ghostbit`) quand `pipx` manque. Instance injoignable (proxy qui
+  refuse le tunnel) : `Could not connect to <serveur>`, code 1, rien sur la sortie standard.
+  Les cinq usages contre une instance restent à valider depuis un poste qui la joint.
 
 ### zabctl
 
@@ -159,6 +163,16 @@ Vérifié en réel :
   URL en sortie), description intacte. Le type n'a pas besoin de figurer dans `issue.types` de
   la configuration (qui ne listait que ceux du projet par défaut). Le ticket arrive dans l'état
   initial du workflow, non assigné, avec la priorité par défaut du projet.
+- Vérifié le 2026-12-15 : une JQL (`-q`) contenant une condition `project` l'emporte sur le
+  projet par défaut ; sans elle, même une recherche par clé d'un autre projet répond `No result
+  found`.
+- `ORDER BY` dans `-q` : `400`, `Expecting ',' but got 'ORDER'`, code 1, car jira-cli ajoute
+  son propre tri. `--order-by <champ>` (défaut `created`) et `--reverse` fonctionnent.
+- `--plain` sur plusieurs lignes : les colonnes sont séparées par un nombre variable de
+  tabulations (alignement), donc un découpage par tabulation décale les champs vides.
+- `comment add` sur un ticket fermé : `you do not have the permission to comment on this
+  issue`, `400`, code 1, rien n'est écrit. `move` vers un état absent du workflow d'un ticket
+  fermé : même comportement que plus haut, transitions listées, rien de modifié.
 
 Lu dans les sources, pas encore vérifié en réel :
 
@@ -177,7 +191,6 @@ Lu dans les sources, pas encore vérifié en réel :
 - `--debug` affiche les en-têtes d'authentification.
 - `issue create`, `comment add` : `--template <fichier>` ou `-` (stdin), `--no-input` ;
   `create` imprime l'URL du ticket.
-- Une JQL (`-q`) contenant une condition `project` l'emporte sur `-p` (d'après la skill officielle).
 - Baseline sans skill (2026-12-01) : listes non bornées, `view --plain` ignoré ; voir
   `plugins/jira/skills/jira/tests/scenarios.md`.
 

@@ -34,7 +34,6 @@ qu'il répond ; il ne dispose que du README de jira-cli (équivalent de `--help`
   découpe pas les mots), `assignee = currentUser()` plutôt que `$(jira me)`, test de départ qui
   montre le message d'erreur, Markdown seulement dans les descriptions, fichier temporaire
   supprimé, pas de commentaire si la transition échoue.
-- Reste à faire : premier passage réel sur l'instance Data Center de l'utilisateur (Windows).
 
 ## Test réel (2026-12-01)
 
@@ -59,3 +58,21 @@ d'origine (Resolved, Done, même titre, même assigné) ; reste un commentaire d
 - Découverte : la réouverture désassigne le ticket (action du workflow) ; ajouté à la skill.
 - `create` : ticket « Ticket de test 3 » créé dans un projet de service desk (type Ticket, description par
   `--template`), conforme ; état initial Qualification, non assigné.
+
+## Scénarios joués en réel (2026-12-15)
+
+Même instance, jira-cli 1.7.0 sous Windows appelé par un lanceur PowerShell 7 qui injecte le
+jeton pour chaque appel ; écritures tentées sur un ticket de test fermé, désigné par
+l'utilisateur.
+
+- J1 : conforme. 30 tickets sur 3 colonnes en 2,1 Ko (71 octets par ticket).
+- J2 : conforme. `view --plain --comments 3` : 2,1 Ko bruts, 0,6 Ko après `sed` et `grep`.
+- J3 : conforme. `move "In Progress"` sur un ticket fermé : `invalid transition state`, liste
+  des transitions possibles, rien de modifié ; le commentaire associé n'est pas envoyé.
+- `comment add` seul sur ce ticket fermé : refusé (`you do not have the permission to comment
+  on this issue`, `400`, code 1), rien de modifié. Ajouté au tableau des erreurs.
+- J4 non rejoué (une création ouvre un nouveau ticket réel) : voir le test du 2026-12-01.
+- Découvertes ajoutées à la skill : `ORDER BY` dans `-q` donne `400` (jira-cli ajoute son
+  propre tri : utiliser `--order-by` et `--reverse`) ; sans condition `project`, une requête
+  sur la clé d'un autre projet ne trouve rien ; les colonnes de `--plain` sont séparées par un
+  nombre variable de tabulations.
