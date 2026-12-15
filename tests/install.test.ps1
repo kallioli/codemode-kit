@@ -19,6 +19,8 @@ function Stubs([string[]]$agents) {
 @echo off
 >>"$T\calls" echo $a %*
 if "%*"=="plugin marketplace list" if exist "$T\mk" echo codemode-kit
+if "%*"=="plugin marketplace list" if not exist "$T\mk" echo other-kit
+if "%*"=="plugin list" if exist "$T\cdx" echo jira@codemode-kit
 if "%1 %2 %3"=="plugin marketplace add" type nul > "$T\mk"
 exit /b 0
 "@
@@ -62,6 +64,17 @@ try {
   Check 'foreign skill reported' { (Get-Content "$T\out" -Raw) -match 'skip github' }
   Check 'other skills linked' { IsLink "$S\gitlab" }
 
+  Stubs @('codex'); Set-Content "$T\cdx" ''
+  $rc = Run @()
+  Check 'codex plugins, codex alone: exits 0' { $rc -eq 0 }
+  Check 'codex plugins, codex alone: no links' { -not (Test-Path $S) }
+  Check 'codex plugins, codex alone: reported' { (Get-Content "$T\out" -Raw) -match 'show twice' }
+
+  Stubs @('codex', 'gemini'); Set-Content "$T\cdx" ''
+  $null = Run @()
+  Check 'codex plugins, other agents: links kept' { IsLink "$S\jira" }
+  Check 'codex plugins, other agents: warned' { (Get-Content "$T\out" -Raw) -match 'Warning: Codex' }
+
   Stubs @('claude')
   $null = Run @()
   Check 'claude only: no links' { -not (Test-Path $S) }
@@ -69,7 +82,7 @@ try {
   Stubs @('claude', 'codex')
   $rc = Run @('-DryRun')
   Check 'dry-run exits 0' { $rc -eq 0 }
-  Check 'dry-run changes nothing' { -not (Test-Path $K) -and -not (Test-Path $S) -and -not ((& $calls) | Where-Object { $_ -and $_ -notmatch 'plugin marketplace list\s*$' }) }
+  Check 'dry-run changes nothing' { -not (Test-Path $K) -and -not (Test-Path $S) -and -not ((& $calls) | Where-Object { $_ -and $_ -notmatch 'plugin (marketplace )?list\s*$' }) }
   Check 'dry-run prints commands' { (Get-Content "$T\out" -Raw) -match 'git clone' }
 
   Stubs @('claude', 'codex')

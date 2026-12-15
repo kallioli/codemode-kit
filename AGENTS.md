@@ -65,8 +65,11 @@ for d in plugins/*/; do diff <(jq -S '{name,version,description}' "$d.claude-plu
 diff <(jq -r '.plugins[]|"\(.name) \(.source)"' .claude-plugin/marketplace.json) <(jq -r '.plugins[]|"\(.name) \(.source.path)"' .agents/plugins/marketplace.json)
 sh tests/install.test.sh                          # Linux, macOS ; Windows : pwsh -File tests/install.test.ps1
 wc -l plugins/*/skills/*/SKILL.md                 # chaque fichier < 150
-LC_ALL=C grep -rlE "$(printf '\342\200\224|\342\200\223')" plugins docs tests README.md AGENTS.md install.sh install.ps1   # ne doit rien afficher
+LC_ALL=C grep -rlE "$(printf '\342\200\224|\342\200\223')" plugins docs tests .github README.md AGENTS.md install.sh install.ps1   # ne doit rien afficher
 ```
+
+Le workflow `.github/workflows/checks.yml` rejoue ces contrôles à chaque push et à chaque pull
+request, ainsi que les tests des installateurs sous Linux, macOS et Windows.
 
 Une skill qui pilote un outil du kit (comme `zabctl`) décrit la version publiée : modifier
 l'outil dans son dépôt, publier une release, puis seulement adapter la skill.

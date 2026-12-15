@@ -26,7 +26,8 @@ function Ours($p) {
   $i = Get-Item $p -Force -ErrorAction SilentlyContinue
   $i -and $i.LinkType -eq 'Junction' -and ("$($i.Target)" -like "$Dir\*")
 }
-function MarketplaceAdded { ((& claude plugin marketplace list 2>$null) -match $Name).Count -gt 0 }
+function Listed([string]$exe, [string[]]$argv) { @(@(& $exe @argv 2>$null) -match $Name).Count -gt 0 }
+function MarketplaceAdded { Listed claude @('plugin', 'marketplace', 'list') }
 
 $claude = Has 'claude'
 $others = @($LinkAgents | Where-Object { Has $_ })
@@ -53,6 +54,9 @@ if (-not (Has 'git')) { Write-Error 'git is required.' }
 if (Test-Path "$Dir\.git") { Exec git @('-C', $Dir, 'pull', '--ff-only', '-q') }
 else { Exec git @('clone', '-q', $Repo, $Dir) }
 
+# Codex reads $Skills too: with its own codemode-kit plugins, each skill would show twice.
+$codexDup = ($others -contains 'codex') -and (Listed codex @('plugin', 'list'))
+
 $plugins = @(Get-ChildItem "$Dir\plugins" -Directory -ErrorAction SilentlyContinue | ForEach-Object Name)
 
 if ($claude) {
@@ -61,7 +65,10 @@ if ($claude) {
   foreach ($p in $plugins) { Exec claude @('plugin', 'install', "$p@$Name") }
 }
 
-if ($others.Count -gt 0 -or -not $claude) {
+if ($codexDup -and $others.Count -eq 1) {
+  Write-Output "Codex already has the $Name plugins: no junctions in $Skills (each skill would show twice)."
+}
+elseif ($others.Count -gt 0 -or -not $claude) {
   if (-not $DryRun) { New-Item -ItemType Directory -Force $Skills | Out-Null }
   Get-ChildItem "$Dir\plugins\*\skills\*" -Directory -ErrorAction SilentlyContinue | ForEach-Object {
     $t = Join-Path $Skills $_.Name
@@ -73,6 +80,9 @@ if ($others.Count -gt 0 -or -not $claude) {
     else { New-Item -ItemType Junction -Path $t -Target $_.FullName | Out-Null }
   }
   Write-Output "Skills linked in $Skills"
+  if ($codexDup) {
+    Write-Output "Warning: Codex already has the $Name plugins and reads $Skills too, each skill shows twice in Codex: remove its $Name plugins."
+  }
 }
 
 if ($DryRun) {

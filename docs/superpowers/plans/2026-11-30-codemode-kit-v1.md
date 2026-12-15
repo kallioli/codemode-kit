@@ -16,7 +16,11 @@ Les cinq tâches sont livrées. Les cases cochées sont celles dont le dépôt g
 (fichiers, résultats de scénarios, contrôles rejoués). Quatre étapes restent décochées, faute
 de résultat consigné : le comportement réel de `gbit` contre une instance (tâche 2, étape 3),
 les scénarios sans puis avec la skill `new-tool` (tâche 4, étapes 1 et 3) et la validation
-réelle des cinq usages Ghostbit (tâche 5, étape 3).
+réelle des cinq usages Ghostbit (tâche 5, étape 3). Depuis, la skill `new-tool` a reçu ses
+scénarios (`plugins/codemode-core/skills/new-tool/tests/scenarios.md`).
+
+Ce plan date d'avant la publication : le dépôt était alors privé et hébergé ailleurs, ce qui
+explique les étapes qui parlent d'accès privé ou de jeton. Seules les URL ont été mises à jour.
 
 ## Global Constraints
 

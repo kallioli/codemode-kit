@@ -85,7 +85,9 @@ codex plugin add ghostbit@codemode-kit      # idem pour zabbix, gitlab, github, 
 
 Mise à jour : `codex plugin marketplace upgrade`. Ouvrez une nouvelle session pour charger les
 skills. N'utilisez pas en même temps les plugins Codex et les liens de `~/.agents/skills/`,
-que Codex lit aussi : chaque skill apparaîtrait deux fois.
+que Codex lit aussi : chaque skill apparaîtrait deux fois. Le script d'installation le détecte :
+si Codex a déjà les plugins du kit, il ne pose aucun lien quand Codex est le seul autre agent,
+et il vous avertit du doublon sinon.
 
 **Autres agents**
 
@@ -178,6 +180,9 @@ plugins/<domaine>/                  un plugin par domaine
   plugin.json                       manifeste Agent Plugins (Codex et autres)
   skills/<skill>/SKILL.md           consignes pour l'agent (anglais, moins de 150 lignes)
   skills/<skill>/tests/scenarios.md scénarios de test
+install.sh, install.ps1             installateurs (Linux et macOS, Windows)
+tests/                              tests des installateurs
+.github/workflows/checks.yml        contrôles automatiques à chaque push
 docs/tools.md                       registre des outils retenus et écartés
 docs/superpowers/                   conceptions et plans
 ```

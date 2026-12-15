@@ -1,0 +1,62 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  kit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Manifests in sync
+        run: |
+          fail=0
+          for d in plugins/*/; do
+            diff <(jq -S '{name,version,description}' "$d.claude-plugin/plugin.json") \
+                 <(jq -S '{name,version,description}' "${d}plugin.json") || { echo "manifests differ: $d"; fail=1; }
+          done
+          exit $fail
+      - name: Catalogues in sync
+        run: |
+          diff <(jq -r '.plugins[]|"\(.name) \(.source)"' .claude-plugin/marketplace.json) \
+               <(jq -r '.plugins[]|"\(.name) \(.source.path)"' .agents/plugins/marketplace.json)
+      - name: Every plugin is in the catalogue
+        run: |
+          diff <(ls plugins | sort) <(jq -r '.plugins[].name' .claude-plugin/marketplace.json | sort)
+      - name: SKILL.md under 150 lines, with scenarios
+        run: |
+          fail=0
+          for f in plugins/*/skills/*/SKILL.md; do
+            n=$(wc -l < "$f")
+            [ "$n" -lt 150 ] || { echo "$f: $n lines"; fail=1; }
+            [ -f "$(dirname "$f")/tests/scenarios.md" ] || { echo "$f: no tests/scenarios.md"; fail=1; }
+          done
+          exit $fail
+      - name: No long dashes
+        run: |
+          if LC_ALL=C grep -rnE "$(printf '\342\200\224|\342\200\223')" plugins docs tests .github README.md AGENTS.md install.sh install.ps1; then exit 1; fi
+
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Put the checkout on a branch (the tests clone it, then pull)
+        run: git checkout -B ci
+      - run: sh tests/install.test.sh
+
+  installer-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Put the checkout on a branch (the tests clone it, then pull)
+        run: git checkout -B ci
+      - run: pwsh -NoProfile -File tests/install.test.ps1

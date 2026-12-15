@@ -56,6 +56,12 @@ else
   run git clone -q "$REPO" "$DIR"
 fi
 
+# Codex reads $SKILLS too: with its own codemode-kit plugins, each skill would show twice.
+codex_dup=no
+case " $others " in
+  *" codex "*) if codex plugin list 2>/dev/null | grep -q "$NAME"; then codex_dup=yes; fi ;;
+esac
+
 plugins() { if [ -d "$DIR/plugins" ]; then for p in "$DIR"/plugins/*/; do basename "$p"; done; fi; }
 
 if [ $claude_found = yes ]; then
@@ -67,7 +73,9 @@ if [ $claude_found = yes ]; then
   for p in $(plugins); do run claude plugin install "$p@$NAME"; done
 fi
 
-if [ -n "$others" ] || [ $claude_found = no ]; then
+if [ $codex_dup = yes ] && [ "$others" = " codex" ]; then
+  say "Codex already has the $NAME plugins: no links in $SKILLS (each skill would show twice)."
+elif [ -n "$others" ] || [ $claude_found = no ]; then
   run mkdir -p "$SKILLS"
   for s in "$DIR"/plugins/*/skills/*/; do
     [ -d "$s" ] || continue
@@ -78,6 +86,9 @@ if [ -n "$others" ] || [ $claude_found = no ]; then
     run ln -sfn "$s" "$t"
   done
   say "Skills linked in $SKILLS"
+  if [ $codex_dup = yes ]; then
+    say "Warning: Codex already has the $NAME plugins and reads $SKILLS too, each skill shows twice in Codex: remove its $NAME plugins."
+  fi
 fi
 
 if [ "$MODE" = dry ]; then
