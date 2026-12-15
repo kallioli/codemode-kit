@@ -1,139 +1,136 @@
-<p align="center"><img src="docs/assets/logo.svg" width="120" alt="Logo de codemode-kit"></p>
+<p align="center"><img src="docs/assets/logo.svg" width="120" alt="codemode-kit logo"></p>
 
 <h1 align="center">codemode-kit</h1>
 
 <p align="center">
-  <b>Des skills qui apprennent à votre agent de code à piloter des outils en ligne de commande.</b><br>
-  Des commandes courtes, des sorties compactes, moins de tokens dépensés.
+  <b>Skills that teach your coding agent to drive command-line tools.</b><br>
+  Short commands, compact output, fewer tokens spent.
 </p>
 
 <p align="center">
-  <a href="https://github.com/kallioli/codemode-kit/actions/workflows/checks.yml"><img src="https://github.com/kallioli/codemode-kit/actions/workflows/checks.yml/badge.svg" alt="Contrôles"></a>
-  <a href="https://github.com/kallioli/codemode-kit/releases/latest"><img src="https://img.shields.io/github/v/release/kallioli/codemode-kit" alt="Dernière version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue" alt="Licence MIT"></a>
-  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/standard-Agent%20Skills-8A2BE2" alt="Standard Agent Skills"></a>
+  <a href="https://github.com/kallioli/codemode-kit/actions/workflows/checks.yml"><img src="https://github.com/kallioli/codemode-kit/actions/workflows/checks.yml/badge.svg" alt="Checks"></a>
+  <a href="https://github.com/kallioli/codemode-kit/releases/latest"><img src="https://img.shields.io/github/v/release/kallioli/codemode-kit" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/standard-Agent%20Skills-8A2BE2" alt="Agent Skills standard"></a>
 </p>
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/kallioli/codemode-kit/main/install.sh | sh
 ```
 
-## Pourquoi
+## Why
 
-Un agent de code qui interroge Jira, GitLab ou Zabbix par un serveur MCP ou par l'API brute
-reçoit des réponses JSON complètes : il paie en tokens des milliers de champs qu'il ne lit pas.
-Les bonnes CLI existent déjà. Il manque à l'agent de savoir lesquelles appeler, avec quelles
-options, et quels pièges éviter. C'est ce qu'apporte chaque skill du kit.
+A coding agent that queries Jira, GitLab or Zabbix through an MCP server or the raw API gets
+complete JSON answers: it pays in tokens for thousands of fields it never reads. Good CLIs
+already exist. What the agent lacks is knowing which one to call, with which options, and
+which traps to avoid. That is what each skill of the kit provides.
 
-Quelques mesures relevées en écrivant les skills (détail dans [`docs/tools.md`](docs/tools.md)) :
+A few measurements taken while writing the skills (details in [`docs/tools.md`](docs/tools.md)):
 
-| Demande | Sortie brute | Avec la skill |
+| Request | Raw output | With the skill |
 |---|---|---|
-| Trois merge requests GitLab | 8,9 Ko de JSON | 250 octets |
-| Journaux de trois jobs GitHub Actions en échec | 81 Ko | 18 lignes, avec la cause |
-| Un ticket Jira commenté | 9,8 Ko | 1,9 Ko |
-| Trente tickets Jira | plusieurs Ko par ticket en JSON | 2 Ko en tout |
+| Three GitLab merge requests | 8.9 KB of JSON | 250 bytes |
+| Logs of three failed GitHub Actions jobs | 81 KB | 18 lines, with the cause |
+| One commented Jira issue | 9.8 KB | 1.9 KB |
+| Thirty Jira issues | several KB per issue as JSON | 2 KB in total |
 
-## Ce que fait une skill
+## What a skill does
 
-- **Elle choisit l'outil** : une CLI officielle ou maintenue quand elle existe, sinon un outil
-  Rust écrit pour le kit et publié à part ([`zabctl`](https://github.com/kallioli/zabctl),
+- **It picks the tool**: an official or maintained CLI when one exists, otherwise a Rust tool
+  written for the kit and published separately ([`zabctl`](https://github.com/kallioli/zabctl),
   [`ik`](https://github.com/kallioli/ik-cli)).
-- **Elle borne les sorties** : colonnes choisies, listes limitées, journaux réduits aux lignes
-  d'erreur.
-- **Elle protège les secrets** : un jeton ou un mot de passe ne passe jamais par la
-  conversation ; l'agent ne l'affiche pas, ne le demande pas, ne l'écrit pas.
-- **Elle encadre les écritures** : lecture libre, écriture sur demande explicite, simulation
-  avant les changements en masse.
-- **Elle est testée** : chaque skill est écrite à partir de scénarios joués sur un agent neuf,
-  d'abord sans elle, puis avec, jusqu'à ce que tous passent.
+- **It bounds the output**: chosen columns, capped lists, logs reduced to the error lines.
+- **It protects secrets**: a token or a password never goes through the conversation; the
+  agent does not print it, ask for it or write it.
+- **It frames writes**: free reading, writing on explicit request, dry run before mass changes.
+- **It is tested**: each skill is written from scenarios played on a fresh agent, first
+  without it, then with it, until all of them pass.
 
-Les skills suivent le standard ouvert [Agent Skills](https://agentskills.io) : elles marchent
-avec **Claude Code**, **Codex** (OpenAI) et tout agent qui lit `~/.agents/skills/` (Gemini CLI,
-Copilot CLI, Cursor...). Seule la description de chaque skill reste dans le contexte ; le
-détail n'est lu qu'au moment où l'agent en a besoin.
+The skills follow the open [Agent Skills](https://agentskills.io) standard: they work with
+**Claude Code**, **Codex** (OpenAI) and any agent that reads `~/.agents/skills/` (Gemini CLI,
+Copilot CLI, Cursor...). Only the description of each skill stays in the context; the body is
+read when the agent needs it. Trigger words are in English and French.
 
 ## Plugins
 
-| Plugin | Outil piloté | Ce que l'agent sait faire |
+| Plugin | Tool driven | What the agent can do |
 |---|---|---|
-| `ghostbit` | `gbit` | Partager du code, des fichiers ou des secrets par un lien chiffré de bout en bout, sans que le secret passe par son contexte. |
-| `zabbix` | [`zabctl`](https://github.com/kallioli/zabctl) | Diagnostiquer (problèmes, historique des métriques), acquitter, poser une maintenance, administrer hôtes, groupes, templates, macros, proxys et utilisateurs. |
-| `infomaniak` | [`ik`](https://github.com/kallioli/ik-cli) | Lire domaines, DNS, mail, kDrive, Public Cloud, Swiss Backup, VOD, streaming et newsletter ; modifier le DNS, les alias et les redirections mail ; trouver toute opération de l'API hors ligne. |
-| `gitlab` | `glab` | Suivre merge requests, pipelines, issues et releases ; lire un journal de job réduit aux lignes d'erreur. |
-| `github` | `gh` | Suivre pull requests, runs d'Actions, releases et secrets ; lire un journal réduit aux lignes d'erreur. |
-| `jira` | `jira-cli` | Chercher des tickets en JQL, les lire, les déplacer, les assigner, les commenter ; sprints et epics. Jira Cloud ou auto-hébergé. |
-| `codemode-core` | (aucun) | Ajouter un outil au kit en suivant la méthode : skill `new-tool`. |
+| `ghostbit` | `gbit` | Share code, files or secrets through an end-to-end encrypted link, without the secret entering its context. |
+| `zabbix` | [`zabctl`](https://github.com/kallioli/zabctl) | Diagnose (problems, metric history), acknowledge, set a maintenance, administer hosts, groups, templates, macros, proxies and users. |
+| `infomaniak` | [`ik`](https://github.com/kallioli/ik-cli) | Read domains, DNS, mail, kDrive, Public Cloud, Swiss Backup, VOD, streaming and newsletter; change DNS records, mail aliases and forwardings; find any API operation offline. |
+| `gitlab` | `glab` | Follow merge requests, pipelines, issues and releases; read a job log reduced to its error lines. |
+| `github` | `gh` | Follow pull requests, Actions runs, releases and secrets; read a log reduced to its error lines. |
+| `jira` | `jira-cli` | Search issues with JQL, read, move, assign and comment them; sprints and epics. Jira Cloud or self-hosted. |
+| `codemode-core` | (none) | Add a tool to the kit by following the method: the `new-tool` skill. |
 
-## Règles du kit
+## Rules of the kit
 
-1. **On ne réinvente pas la roue** : pour chaque besoin, on cherche d'abord une CLI complète
-   et maintenue. La recherche est consignée dans [`docs/tools.md`](docs/tools.md).
-2. **Tout nouveau développement se fait en Rust**, et seulement si aucune CLI ne convient,
-   dans son propre dépôt GitHub avec des releases Linux, macOS et Windows ; le kit ne garde
-   que la skill. Seule exception : `install.sh` et `install.ps1`, qui ne font qu'appeler `git`
-   et les agents.
-3. **Linux et macOS d'abord** ; Windows s'adapte (fichier `windows.md` quand c'est utile).
-4. **Aucun secret dans le dépôt**, ni URL d'instance dans la configuration. Les identifiants
-   viennent de la connexion propre à chaque CLI ou d'une variable d'environnement.
+1. **Do not reinvent the wheel**: for each need, look for a complete, maintained CLI first.
+   The search is recorded in [`docs/tools.md`](docs/tools.md).
+2. **Any new development is in Rust**, and only when no CLI fits, in its own GitHub
+   repository with Linux, macOS and Windows releases; the kit keeps only the skill. The one
+   exception: `install.sh` and `install.ps1`, which only call `git` and the agents.
+3. **Linux and macOS first**; Windows adapts (a `windows.md` file when useful).
+4. **No secret in the repository**, and no instance URL in the configuration. Credentials
+   come from each CLI's own login or from an environment variable.
 
-## Installation
+## Install
 
-### Automatique (recommandée)
+### Automatic (recommended)
 
-Le script détecte les agents présents et branche le kit sur chacun, par sa voie native :
-Claude Code reçoit le catalogue de plugins (depuis le clone local) et tous les plugins ; Codex,
-Gemini CLI, Copilot CLI, OpenCode et les autres reçoivent des liens dans `~/.agents/skills/`.
-Il ne demande que `git`, ne touche qu'au clone (`~/.codemode-kit`), à ses propres liens et au
-catalogue Claude Code, et laisse en place toute skill du même nom qui ne vient pas du kit.
+The script detects the agents present and plugs the kit into each one, its native way: Claude
+Code gets the plugin catalogue (from the local clone) and every plugin; Codex, Gemini CLI,
+Copilot CLI, OpenCode and the others get links in `~/.agents/skills/`. It needs only `git`,
+touches only the clone (`~/.codemode-kit`), its own links and the Claude Code catalogue, and
+leaves in place any skill of the same name that does not come from the kit.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/kallioli/codemode-kit/main/install.sh | sh
 ```
 
 ```powershell
-irm https://raw.githubusercontent.com/kallioli/codemode-kit/main/install.ps1 | iex   # Windows : jonctions, sans droit administrateur
+irm https://raw.githubusercontent.com/kallioli/codemode-kit/main/install.ps1 | iex   # Windows: junctions, no administrator right
 ```
 
-Pour lire le script avant de l'exécuter, clonez le dépôt puis lancez le script du clone :
+To read the script before running it, clone the repository and run the script of the clone:
 
 ```bash
 git clone https://github.com/kallioli/codemode-kit.git ~/.codemode-kit && sh ~/.codemode-kit/install.sh
 ```
 
-- Mise à jour : relancer la même commande.
-- Simulation : `sh install.sh --dry-run` (PowerShell : `-DryRun`) affiche les commandes sans
-  rien changer.
-- Désinstallation : `sh install.sh --uninstall` (PowerShell : `-Uninstall`) retire les liens et
-  le catalogue Claude Code ; le clone reste, à supprimer à la main.
-- Variables : `CODEMODE_KIT_DIR` (clone), `CODEMODE_KIT_SKILLS_DIR` (dossier des liens),
-  `CODEMODE_KIT_REPO` (dépôt source, par exemple un miroir).
+- Update: run the same command again.
+- Dry run: `sh install.sh --dry-run` (PowerShell: `-DryRun`) prints the commands and changes
+  nothing.
+- Uninstall: `sh install.sh --uninstall` (PowerShell: `-Uninstall`) removes the links and the
+  Claude Code catalogue; the clone stays, to delete by hand.
+- Variables: `CODEMODE_KIT_DIR` (clone), `CODEMODE_KIT_SKILLS_DIR` (links folder),
+  `CODEMODE_KIT_REPO` (source repository, a mirror for example).
 
-### Manuelle
+### Manual
 
 **Claude Code**
 
 ```
 /plugin marketplace add https://github.com/kallioli/codemode-kit.git
-/plugin install ghostbit@codemode-kit      # idem pour zabbix, infomaniak, gitlab, github, jira, codemode-core
+/plugin install ghostbit@codemode-kit      # same for zabbix, infomaniak, gitlab, github, jira, codemode-core
 ```
 
-Mise à jour : `/plugin marketplace update codemode-kit`.
+Update: `/plugin marketplace update codemode-kit`.
 
 **Codex (OpenAI)**
 
 ```bash
 codex plugin marketplace add https://github.com/kallioli/codemode-kit.git
-codex plugin add ghostbit@codemode-kit      # idem pour zabbix, infomaniak, gitlab, github, jira, codemode-core
+codex plugin add ghostbit@codemode-kit      # same for zabbix, infomaniak, gitlab, github, jira, codemode-core
 ```
 
-Mise à jour : `codex plugin marketplace upgrade`. Ouvrez une nouvelle session pour charger les
-skills. N'utilisez pas en même temps les plugins Codex et les liens de `~/.agents/skills/`,
-que Codex lit aussi : chaque skill apparaîtrait deux fois. Le script d'installation le détecte :
-si Codex a déjà les plugins du kit, il ne pose aucun lien quand Codex est le seul autre agent,
-et il vous avertit du doublon sinon.
+Update: `codex plugin marketplace upgrade`. Open a new session to load the skills. Do not use
+the Codex plugins and the links of `~/.agents/skills/` at the same time, since Codex reads
+both: each skill would show twice. The install script detects it: when Codex already has the
+plugins of the kit, it creates no link if Codex is the only other agent, and warns you about
+the duplicate otherwise.
 
-**Autres agents**
+**Other agents**
 
 ```bash
 git clone https://github.com/kallioli/codemode-kit.git ~/.codemode-kit
@@ -141,55 +138,55 @@ mkdir -p ~/.agents/skills
 for s in ~/.codemode-kit/plugins/*/skills/*/; do ln -sfn "${s%/}" ~/.agents/skills/; done
 ```
 
-Facultatif, si vous utilisez déjà l'un de ces outils (aucun n'est requis) :
+Optional, if you already use one of these tools (none is required):
 `gh skill install --from-local ~/.codemode-kit --all --agent <agent> --scope user` (GitHub CLI,
-préversion) ou `DISABLE_TELEMETRY=1 npx skills@<version> add <dépôt> -g -a <agent>` (Vercel
-Labs, Node.js 22.20 ou plus, version à figer).
+preview) or `DISABLE_TELEMETRY=1 npx skills@<version> add <repository> -g -a <agent>` (Vercel
+Labs, Node.js 22.20 or later, pin the version).
 
-## Configuration par outil
+## Configuration per tool
 
 ### Ghostbit
 
 ```bash
 pipx install ghostbit-cli
-gbit config set server https://paste.example.com   # exemple : votre instance
+gbit config set server https://paste.example.com   # example: your instance
 gbit config show
 ```
 
-Sous Windows sans Python, le module PowerShell `Ghostbit` fait la même chose : voir
+On Windows without Python, the `Ghostbit` PowerShell module does the same: see
 `plugins/ghostbit/skills/ghostbit/windows.md`.
 
 ### Zabbix
 
-`zabctl` vit dans son propre dépôt, [github.com/kallioli/zabctl](https://github.com/kallioli/zabctl)
-(Zabbix 6.4 ou plus). Linux et macOS :
+`zabctl` lives in its own repository, [github.com/kallioli/zabctl](https://github.com/kallioli/zabctl)
+(Zabbix 6.4 or later). Linux and macOS:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -LsSf https://github.com/kallioli/zabctl/releases/latest/download/zabctl-installer.sh | sh
 ```
 
-Windows (PowerShell) :
+Windows (PowerShell):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -c "irm https://github.com/kallioli/zabctl/releases/latest/download/zabctl-installer.ps1 | iex"
 ```
 
-Créez un jeton API dans Zabbix (Utilisateurs > Jetons API) et définissez, dans votre profil de
-shell ou un fichier `chmod 600` qu'il charge :
+Create an API token in Zabbix (Users > API tokens) and set, in your shell profile or a
+`chmod 600` file it sources:
 
 ```bash
-export ZABBIX_URL=https://zabbix.example.com      # exemple : votre instance
-export ZABBIX_API_TOKEN=...                        # jamais dans le dépôt
+export ZABBIX_URL=https://zabbix.example.com      # example: your instance
+export ZABBIX_API_TOKEN=...                        # never in the repository
 zabctl check
 ```
 
-Plusieurs instances : `ZABBIX_<NOM>_URL` et `ZABBIX_<NOM>_API_TOKEN`, puis `zabctl -i <nom> ...`
-ou `ZABCTL_INSTANCE=<nom>`.
+Several instances: `ZABBIX_<NAME>_URL` and `ZABBIX_<NAME>_API_TOKEN`, then `zabctl -i <name> ...`
+or `ZABCTL_INSTANCE=<name>`.
 
 ### Infomaniak (`ik`)
 
-`ik` vit dans son propre dépôt, [github.com/kallioli/ik-cli](https://github.com/kallioli/ik-cli)
-(releases Linux, macOS et Windows) :
+`ik` lives in its own repository, [github.com/kallioli/ik-cli](https://github.com/kallioli/ik-cli)
+(Linux, macOS and Windows releases):
 
 ```bash
 curl --proto '=https' --tlsv1.2 -LsSf https://github.com/kallioli/ik-cli/releases/latest/download/ik-cli-installer.sh | sh
@@ -199,58 +196,61 @@ curl --proto '=https' --tlsv1.2 -LsSf https://github.com/kallioli/ik-cli/release
 powershell -ExecutionPolicy Bypass -c "irm https://github.com/kallioli/ik-cli/releases/latest/download/ik-cli-installer.ps1 | iex"
 ```
 
-Créez un jeton API dans le Manager Infomaniak, avec les scopes des produits voulus, et
-définissez, dans votre profil de shell ou un fichier `chmod 600` qu'il charge :
+Create an API token in the Infomaniak Manager, with the scopes of the products you need, and
+set, in your shell profile or a `chmod 600` file it sources:
 
 ```bash
-export INFOMANIAK_TOKEN=...                        # jamais dans le dépôt
+export INFOMANIAK_TOKEN=...                        # never in the repository
 ik check
 ```
 
-Plusieurs jetons : `INFOMANIAK_<NOM>_TOKEN`, puis `ik -p <nom> ...` ou `IK_PROFILE=<nom>`.
-`IK_ACCOUNT=<id>` fixe l'organisation par défaut (identifiants : `ik accounts`).
+Several tokens: `INFOMANIAK_<NAME>_TOKEN`, then `ik -p <name> ...` or `IK_PROFILE=<name>`.
+`IK_ACCOUNT=<id>` sets the default organisation (ids: `ik accounts`).
 
-### GitLab et GitHub
+### GitLab and GitHub
 
 ```bash
-glab auth login        # https://docs.gitlab.com/cli (instance auto-hébergée : --hostname)
+glab auth login        # https://docs.gitlab.com/cli (self-hosted instance: --hostname)
 gh auth login          # https://cli.github.com
 ```
 
 ### Jira
 
-Installez `jira` depuis les releases de github.com/ankitpokhrel/jira-cli (Linux, macOS,
-Windows), puis, pour un Jira auto-hébergé avec un jeton d'accès personnel (Profil, Personal
-Access Tokens) :
+Install `jira` from the releases of github.com/ankitpokhrel/jira-cli (Linux, macOS, Windows),
+then, for a self-hosted Jira with a personal access token (Profile, Personal Access Tokens):
 
 ```bash
-# ~/.config/jira/secrets.env (chmod 600), chargé par votre shell : JIRA_API_TOKEN=... et JIRA_AUTH_TYPE=bearer
-jira init --installation local --server https://jira.example.com --login <utilisateur> --auth-type bearer --project <CLE>
+# ~/.config/jira/secrets.env (chmod 600), sourced by your shell: JIRA_API_TOKEN=... and JIRA_AUTH_TYPE=bearer
+jira init --installation local --server https://jira.example.com --login <user> --auth-type bearer --project <KEY>
 ```
 
-Sous Windows, voir `plugins/jira/skills/jira/windows.md` (variables d'environnement utilisateur
-saisies sans écho).
+On Windows, see `plugins/jira/skills/jira/windows.md` (user environment variables typed
+without echo).
 
-## Contribuer
+## Contributing
 
-Pour ajouter un outil, demandez-le à l'agent avec le plugin `codemode-core` installé : la
-skill `new-tool` impose la recherche d'une CLI existante, l'entrée dans `docs/tools.md`, des
-scénarios de test écrits avant la skill, et les contrôles avant commit.
+To add a tool, ask your agent with the `codemode-core` plugin installed: the `new-tool` skill
+enforces the search for an existing CLI, the entry in `docs/tools.md`, test scenarios written
+before the skill, and the checks before committing.
 
-Arborescence :
+Layout:
 
 ```
-AGENTS.md                           consignes pour les agents (Claude Code : CLAUDE.md local avec @AGENTS.md)
-.claude-plugin/marketplace.json     catalogue Claude Code (lu aussi par Codex)
-.agents/plugins/marketplace.json    catalogue natif Codex
-plugins/<domaine>/                  un plugin par domaine
-  .claude-plugin/plugin.json        manifeste Claude Code
-  plugin.json                       manifeste Agent Plugins (Codex et autres)
-  skills/<skill>/SKILL.md           consignes pour l'agent (anglais, moins de 150 lignes)
-  skills/<skill>/tests/scenarios.md scénarios de test
-install.sh, install.ps1             installateurs (Linux et macOS, Windows)
-tests/                              tests des installateurs
-.github/workflows/checks.yml        contrôles automatiques à chaque push
-docs/tools.md                       registre des outils retenus et écartés
-docs/superpowers/                   conceptions et plans
+AGENTS.md                           instructions for agents (Claude Code: local CLAUDE.md with @AGENTS.md)
+.claude-plugin/marketplace.json     Claude Code catalogue (also read by Codex)
+.agents/plugins/marketplace.json    native Codex catalogue
+plugins/<domain>/                   one plugin per domain
+  .claude-plugin/plugin.json        Claude Code manifest
+  plugin.json                       Agent Plugins manifest (Codex and others)
+  skills/<skill>/SKILL.md           instructions for the agent (English, under 150 lines)
+  skills/<skill>/tests/scenarios.md test scenarios
+install.sh, install.ps1             installers (Linux and macOS, Windows)
+tests/                              installer tests
+.github/workflows/checks.yml        automatic checks on every push
+docs/tools.md                       registry of the tools chosen and rejected
+docs/superpowers/                   designs and plans (in French)
 ```
+
+## License
+
+MIT.

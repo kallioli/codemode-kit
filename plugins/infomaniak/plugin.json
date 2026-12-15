@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "infomaniak",
   "version": "0.1.0",
-  "description": "Domaines, DNS, mail, kDrive, Public Cloud, Swiss Backup, VOD, streaming, newsletter et le reste de l'API Infomaniak avec la CLI ik (dépôt github.com/kallioli/ik-cli), sortie compacte.",
+  "description": "Domains, DNS, mail, kDrive, Public Cloud, Swiss Backup, VOD, streaming, newsletter and the rest of the Infomaniak API with the ik CLI (github.com/kallioli/ik-cli), compact output.",
   "author": {
     "name": "Kevin Allioli"
   },

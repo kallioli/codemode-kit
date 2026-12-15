@@ -1,6 +1,8 @@
 {
   "name": "ghostbit",
   "version": "0.1.0",
-  "description": "Partage chiffré de code, de fichiers et de secrets via la CLI gbit de Ghostbit.",
-  "author": { "name": "Kevin Allioli" }
+  "description": "Encrypted sharing of code, files and secrets with gbit, the Ghostbit CLI.",
+  "author": {
+    "name": "Kevin Allioli"
+  }
 }

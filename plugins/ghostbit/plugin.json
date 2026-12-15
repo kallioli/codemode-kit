@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ghostbit",
   "version": "0.1.0",
-  "description": "Partage chiffré de code, de fichiers et de secrets via la CLI gbit de Ghostbit.",
+  "description": "Encrypted sharing of code, files and secrets with gbit, the Ghostbit CLI.",
   "author": {
     "name": "Kevin Allioli"
   },

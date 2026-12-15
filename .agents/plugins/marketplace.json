@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "codemode-core",
-      "description": "Skills transverses du kit, dont la méthode pour outiller un nouveau besoin.",
+      "description": "Cross-cutting skills of the kit, including the method for tooling a new need.",
       "source": {
         "source": "local",
         "path": "./plugins/codemode-core"
@@ -17,7 +17,7 @@
     },
     {
       "name": "ghostbit",
-      "description": "Partage chiffré de code, de fichiers et de secrets via la CLI gbit de Ghostbit.",
+      "description": "Encrypted sharing of code, files and secrets with gbit, the Ghostbit CLI.",
       "source": {
         "source": "local",
         "path": "./plugins/ghostbit"
@@ -28,7 +28,7 @@
     },
     {
       "name": "zabbix",
-      "description": "Diagnostic, opérations et administration Zabbix avec la CLI zabctl (dépôt github.com/kallioli/zabctl), sortie compacte.",
+      "description": "Zabbix diagnosis, operations and administration with the zabctl CLI (github.com/kallioli/zabctl), compact output.",
       "source": {
         "source": "local",
         "path": "./plugins/zabbix"
@@ -39,7 +39,7 @@
     },
     {
       "name": "gitlab",
-      "description": "Merge requests, pipelines et jobs GitLab avec glab, sorties compactes et journaux filtrés.",
+      "description": "GitLab merge requests, pipelines and jobs with glab, compact output and filtered logs.",
       "source": {
         "source": "local",
         "path": "./plugins/gitlab"
@@ -50,7 +50,7 @@
     },
     {
       "name": "github",
-      "description": "Pull requests, Actions et releases GitHub avec gh, sorties compactes et journaux filtrés.",
+      "description": "GitHub pull requests, Actions and releases with gh, compact output and filtered logs.",
       "source": {
         "source": "local",
         "path": "./plugins/github"
@@ -61,7 +61,7 @@
     },
     {
       "name": "jira",
-      "description": "Tickets, sprints et epics Jira (Cloud ou auto-hébergé) avec jira-cli, colonnes choisies et listes bornées.",
+      "description": "Jira issues, sprints and epics (Cloud or self-hosted) with jira-cli, chosen columns and bounded lists.",
       "source": {
         "source": "local",
         "path": "./plugins/jira"
@@ -72,7 +72,7 @@
     },
     {
       "name": "infomaniak",
-      "description": "Domaines, DNS, mail, kDrive, Public Cloud, Swiss Backup, VOD, streaming, newsletter et le reste de l'API Infomaniak avec la CLI ik (dépôt github.com/kallioli/ik-cli), sortie compacte.",
+      "description": "Domains, DNS, mail, kDrive, Public Cloud, Swiss Backup, VOD, streaming, newsletter and the rest of the Infomaniak API with the ik CLI (github.com/kallioli/ik-cli), compact output.",
       "source": {
         "source": "local",
         "path": "./plugins/infomaniak"

@@ -1,6 +1,8 @@
 {
   "name": "zabbix",
   "version": "0.1.0",
-  "description": "Diagnostic, opérations et administration Zabbix avec la CLI zabctl (dépôt github.com/kallioli/zabctl), sortie compacte.",
-  "author": { "name": "Kevin Allioli" }
+  "description": "Zabbix diagnosis, operations and administration with the zabctl CLI (github.com/kallioli/zabctl), compact output.",
+  "author": {
+    "name": "Kevin Allioli"
+  }
 }

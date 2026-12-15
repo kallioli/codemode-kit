@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "github",
   "version": "0.1.0",
-  "description": "Pull requests, Actions et releases GitHub avec gh, sorties compactes et journaux filtrés.",
+  "description": "GitHub pull requests, Actions and releases with gh, compact output and filtered logs.",
   "author": {
     "name": "Kevin Allioli"
   },

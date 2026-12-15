@@ -1,6 +1,8 @@
 {
   "name": "jira",
   "version": "0.1.1",
-  "description": "Tickets, sprints et epics Jira (Cloud ou auto-hébergé) avec jira-cli, colonnes choisies et listes bornées.",
-  "author": { "name": "Kevin Allioli" }
+  "description": "Jira issues, sprints and epics (Cloud or self-hosted) with jira-cli, chosen columns and bounded lists.",
+  "author": {
+    "name": "Kevin Allioli"
+  }
 }

@@ -28,16 +28,16 @@ auth (env var or token login), installable on Linux and macOS.
 **2. Record the result in `docs/tools.md`, before creating any other file.** One row:
 
 ```
-| <need> | `<cli>` (<package> <version>, officiel|communautaire) | <install command> | <rejected tool> (<reason>) ; ... | <YYYY-MM-DD> |
+| <need> | `<cli>` (<package> <version>, official|community) | <install command> | <rejected tool> (<reason>) ; ... | <YYYY-MM-DD> |
 ```
 
-Add a `### <cli>` note under "Notes par outil" with the verified facts that matter to an
+Add a `### <cli>` note under "Notes per tool" with the verified facts that matter to an
 agent: defaults that surprise (no expiry, no limit), what leaks secrets, exit codes.
 
 **3a. A CLI fits: create the plugin.**
 
 ```
-plugins/<domain>/.claude-plugin/plugin.json      name, version "0.1.0", description (FR), author
+plugins/<domain>/.claude-plugin/plugin.json      name, version "0.1.0", description (EN), author
 plugins/<domain>/plugin.json                     same name/version/description, plus "$schema":
                                                  "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
                                                  "license": "MIT", "repository"

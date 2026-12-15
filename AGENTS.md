@@ -1,78 +1,80 @@
 # AGENTS.md
 
-Consignes pour tout agent de code (Claude Code, Codex, Gemini CLI, Copilot, Cursor...) qui
-travaille dans ce dépôt. Claude Code ne lit pas `AGENTS.md` de lui-même : créez un `CLAUDE.md`
-local, non versionné, qui contient la seule ligne `@AGENTS.md`.
+Instructions for any coding agent (Claude Code, Codex, Gemini CLI, Copilot, Cursor...) working
+in this repository. Claude Code does not read `AGENTS.md` by itself: create a local, untracked
+`CLAUDE.md` holding the single line `@AGENTS.md`.
 
-## Nature du dépôt
+## What this repository is
 
-Catalogue de plugins et de skills au standard Agent Skills, compatible Claude Code et Codex,
-et utilisable par tout agent qui lit `~/.agents/skills/`. Chaque plugin enseigne à un agent à piloter
-une **CLI** avec des commandes courtes à sortie compacte, pour économiser les tokens (pas de
-serveur MCP, pas de gros contenus dans le contexte). La CLI est existante si possible, sinon un
-outil Rust publié dans son propre dépôt (par exemple `zabctl`, github.com/kallioli/zabctl).
-Ce dépôt ne contient aucun code compilé.
+A catalogue of plugins and skills following the Agent Skills standard, compatible with Claude
+Code and Codex, and usable by any agent that reads `~/.agents/skills/`. Each plugin teaches an
+agent to drive a **CLI** with short commands and compact output, to save tokens (no MCP server,
+no large content in the context). The CLI is an existing one when possible, otherwise a Rust
+tool published in its own repository (for example `zabctl`, github.com/kallioli/zabctl).
+This repository holds no compiled code.
 
-- `install.sh` (Linux, macOS) et `install.ps1` (Windows) : installateur qui détecte les agents
-  et branche le kit (catalogue Claude Code, liens dans `~/.agents/skills/`). Seule exception à la
-  règle Rust : du code d'appel à `git` et aux agents, sans logique métier. Tests :
-  `tests/install.test.sh` et `tests/install.test.ps1`.
+- `install.sh` (Linux, macOS) and `install.ps1` (Windows): installer that detects the agents
+  and plugs the kit into them (Claude Code catalogue, links in `~/.agents/skills/`). The only
+  exception to the Rust rule: code that calls `git` and the agents, with no business logic.
+  Tests: `tests/install.test.sh` and `tests/install.test.ps1`.
 
-- Deux catalogues, à garder identiques (mêmes plugins, mêmes chemins) :
-  `.claude-plugin/marketplace.json` (Claude Code, lu aussi par Codex) et
-  `.agents/plugins/marketplace.json` (format natif Codex, `source: {"source": "local", "path": ...}`).
-- Deux manifestes par plugin, mêmes `name`, `version` et `description` :
-  `plugins/<domaine>/.claude-plugin/plugin.json` (Claude Code) et `plugins/<domaine>/plugin.json`
-  (format Agent Plugins : `$schema`, `license: MIT`, `repository`). Description en français.
-- `plugins/<domaine>/skills/<skill>/SKILL.md` : consignes pour l'agent ;
-  `tests/scenarios.md` : scénarios de test et résultats ; `windows.md` : annexe Windows si besoin.
-- `docs/tools.md` : registre des CLI retenues et écartées, avec les faits vérifiés par outil.
-  Il fait foi pour le comportement des CLI (pièges, valeurs par défaut, codes de sortie).
-- `docs/superpowers/` : conception et plan de la v1 (principes, choix d'architecture).
+- Two catalogues, kept identical (same plugins, same paths):
+  `.claude-plugin/marketplace.json` (Claude Code, also read by Codex) and
+  `.agents/plugins/marketplace.json` (native Codex format, `source: {"source": "local", "path": ...}`).
+- Two manifests per plugin, with the same `name`, `version` and `description`:
+  `plugins/<domain>/.claude-plugin/plugin.json` (Claude Code) and `plugins/<domain>/plugin.json`
+  (Agent Plugins format: `$schema`, `license: MIT`, `repository`). Description in English.
+- `plugins/<domain>/skills/<skill>/SKILL.md`: instructions for the agent;
+  `tests/scenarios.md`: test scenarios and results; `windows.md`: Windows annex when needed.
+- `docs/tools.md`: registry of the CLIs chosen and rejected, with the verified facts per tool.
+  It is the reference for CLI behaviour (traps, defaults, exit codes).
+- `docs/superpowers/`: design and plan of v1 (principles, architecture choices), kept in
+  French as written.
 
-## Règles du kit (non négociables)
+## Rules of the kit (not negotiable)
 
-1. Chercher d'abord une CLI complète et maintenue ; consigner la recherche dans
-   `docs/tools.md` **avant** de créer le plugin.
-2. Tout nouveau développement se fait en **Rust**, uniquement si aucune CLI ne convient,
-   dans son propre dépôt GitHub (MIT, releases cargo-dist Linux, macOS et Windows) ; le kit
-   ne garde que la skill, qui l'installe depuis les releases.
-3. Linux et macOS d'abord ; Windows via un `windows.md` quand le comportement diffère.
-4. Aucun secret ni URL d'instance dans le dépôt : les identifiants viennent de la connexion
-   propre à chaque CLI ou d'une variable d'environnement nommée dans la skill.
+1. Look for a complete, maintained CLI first; record the search in `docs/tools.md` **before**
+   creating the plugin.
+2. Any new development is in **Rust**, only when no CLI fits, in its own GitHub repository
+   (MIT, cargo-dist releases for Linux, macOS and Windows); the kit keeps only the skill,
+   which installs the tool from its releases.
+3. Linux and macOS first; Windows through a `windows.md` when behaviour differs.
+4. No secret and no instance URL in the repository: credentials come from each CLI's own
+   login or from an environment variable named in the skill.
 
-La procédure complète pour ajouter un outil est la skill
-`plugins/codemode-core/skills/new-tool/SKILL.md` : la suivre plutôt que de la réinventer.
+The full procedure for adding a tool is the skill
+`plugins/codemode-core/skills/new-tool/SKILL.md`: follow it instead of reinventing it.
 
-## Contrat d'un SKILL.md
+## Contract of a SKILL.md
 
-- Corps en **anglais**, moins de 150 lignes. Ordre : frontmatter, paragraphe d'intention et
-  règle centrale, « Before the first call » (vérification de présence et de configuration,
-  ne jamais installer soi-même), recettes, tableau « Never », erreurs.
-- `description` commence par « Use when » et liste les déclencheurs en français **et** en
-  anglais ; elle ne résume pas les étapes.
-- Écrite en mode test d'abord : 4 à 6 scénarios dans `tests/scenarios.md`, joués sur un
-  sous-agent neuf sans la skill (baseline consignée), puis avec, jusqu'à tous conformes.
-- Docs, README et manifestes en français.
+- Body in **English**, under 150 lines. Order: frontmatter, a paragraph giving the intent and
+  the core rule, "Before the first call" (presence and configuration check, never install by
+  yourself), recipes, "Never" table, errors.
+- `description` starts with "Use when" and lists triggers in French **and** English (users
+  speak both); it does not summarize the steps.
+- Written test-first: 4 to 6 scenarios in `tests/scenarios.md`, played on a fresh subagent
+  without the skill (baseline recorded), then with it, until all pass.
+- Docs, README and manifests in English. Scenario files written in French before the switch
+  stay as they are; new ones are in English.
 
-## Vérifications avant commit
+## Checks before committing
 
-Commandes portables (Linux, macOS, Git Bash), avec `jq` :
+Portable commands (Linux, macOS, Git Bash), with `jq`:
 
 ```bash
-command -v claude >/dev/null && claude plugin validate .   # si Claude Code est installé
-for d in plugins/*/; do diff <(jq -S '{name,version,description}' "$d.claude-plugin/plugin.json") <(jq -S '{name,version,description}' "${d}plugin.json") >/dev/null || echo "manifestes différents : $d"; done
+command -v claude >/dev/null && claude plugin validate .   # when Claude Code is installed
+for d in plugins/*/; do diff <(jq -S '{name,version,description}' "$d.claude-plugin/plugin.json") <(jq -S '{name,version,description}' "${d}plugin.json") >/dev/null || echo "manifests differ: $d"; done
 diff <(jq -r '.plugins[]|"\(.name) \(.source)"' .claude-plugin/marketplace.json) <(jq -r '.plugins[]|"\(.name) \(.source.path)"' .agents/plugins/marketplace.json)
-sh tests/install.test.sh                          # Linux, macOS ; Windows : pwsh -File tests/install.test.ps1
-wc -l plugins/*/skills/*/SKILL.md                 # chaque fichier < 150
-LC_ALL=C grep -rlE "$(printf '\342\200\224|\342\200\223')" plugins docs tests .github README.md AGENTS.md install.sh install.ps1   # ne doit rien afficher
+sh tests/install.test.sh                          # Linux, macOS; Windows: pwsh -File tests/install.test.ps1
+wc -l plugins/*/skills/*/SKILL.md                 # each file < 150
+LC_ALL=C grep -rlE "$(printf '\342\200\224|\342\200\223')" plugins docs tests .github README.md AGENTS.md install.sh install.ps1   # must print nothing
 ```
 
-Le workflow `.github/workflows/checks.yml` rejoue ces contrôles à chaque push et à chaque pull
-request, ainsi que les tests des installateurs sous Linux, macOS et Windows.
+The workflow `.github/workflows/checks.yml` replays these checks on every push and pull
+request, along with the installer tests on Linux, macOS and Windows.
 
-Une skill qui pilote un outil du kit (comme `zabctl`) décrit la version publiée : modifier
-l'outil dans son dépôt, publier une release, puis seulement adapter la skill.
+A skill that drives a tool of the kit (such as `zabctl`) describes the published version:
+change the tool in its repository, publish a release, and only then adapt the skill.
 
-Messages de commit conventionnels, par exemple `docs: add <cli> to tools registry` puis
-`feat(<domaine>): add <domaine> skill`.
+Conventional commit messages, for example `docs: add <cli> to tools registry` then
+`feat(<domain>): add <domain> skill`.

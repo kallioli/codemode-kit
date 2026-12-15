@@ -1,6 +1,8 @@
 {
   "name": "codemode-core",
   "version": "0.1.0",
-  "description": "Skills transverses du kit, dont la méthode pour outiller un nouveau besoin.",
-  "author": { "name": "Kevin Allioli" }
+  "description": "Cross-cutting skills of the kit, including the method for tooling a new need.",
+  "author": {
+    "name": "Kevin Allioli"
+  }
 }
