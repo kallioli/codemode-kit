@@ -1,0 +1,8 @@
+{
+  "name": "infomaniak",
+  "version": "0.1.0",
+  "description": "Domaines, DNS, mail, kDrive, Public Cloud, Swiss Backup, VOD, streaming, newsletter et le reste de l'API Infomaniak avec la CLI ik (dépôt github.com/kallioli/ik-cli), sortie compacte.",
+  "author": {
+    "name": "Kevin Allioli"
+  }
+}

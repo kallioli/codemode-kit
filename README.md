@@ -28,6 +28,7 @@ détail n'est lu qu'au moment où l'agent en a besoin. Licence MIT.
 |---|---|
 | `ghostbit` | Partage chiffré de bout en bout (code, fichiers, secrets, contexte entre sessions) avec la CLI `gbit`. Un secret ne passe jamais par le contexte de l'agent. |
 | `zabbix` | Supervision et administration Zabbix avec [`zabctl`](https://github.com/kallioli/zabctl), CLI Rust à sortie compacte publiée à part : problèmes, historique, acquittements, maintenances, hôtes, groupes, templates, macros, proxys, utilisateurs, import et export (parité avec zabbix-cli). |
+| `infomaniak` | Domaines, DNS, mail, kDrive, Public Cloud, Swiss Backup, VOD, streaming, newsletter et le reste de l'API Infomaniak avec [`ik`](https://github.com/kallioli/ik-cli), CLI Rust à sortie compacte publiée à part, avec un catalogue hors ligne des opérations de l'API. |
 | `gitlab` | Merge requests, pipelines et journaux de jobs, issues, releases avec `glab` : champs choisis, journaux réduits aux lignes d'erreur. |
 | `github` | Pull requests, runs d'Actions et leurs journaux, releases, secrets avec `gh` : champs choisis, journaux réduits aux lignes d'erreur. |
 | `jira` | Tickets, transitions, commentaires, sprints et epics Jira (Cloud ou auto-hébergé) avec `jira-cli` : colonnes choisies, listes bornées, JQL. |
@@ -71,7 +72,7 @@ git clone https://github.com/kallioli/codemode-kit.git ~/.codemode-kit && sh ~/.
 
 ```
 /plugin marketplace add https://github.com/kallioli/codemode-kit.git
-/plugin install ghostbit@codemode-kit      # idem pour zabbix, gitlab, github, jira, codemode-core
+/plugin install ghostbit@codemode-kit      # idem pour zabbix, infomaniak, gitlab, github, jira, codemode-core
 ```
 
 Mise à jour : `/plugin marketplace update codemode-kit`.
@@ -80,7 +81,7 @@ Mise à jour : `/plugin marketplace update codemode-kit`.
 
 ```bash
 codex plugin marketplace add https://github.com/kallioli/codemode-kit.git
-codex plugin add ghostbit@codemode-kit      # idem pour zabbix, gitlab, github, jira, codemode-core
+codex plugin add ghostbit@codemode-kit      # idem pour zabbix, infomaniak, gitlab, github, jira, codemode-core
 ```
 
 Mise à jour : `codex plugin marketplace upgrade`. Ouvrez une nouvelle session pour charger les
@@ -141,6 +142,30 @@ zabctl check
 
 Plusieurs instances : `ZABBIX_<NOM>_URL` et `ZABBIX_<NOM>_API_TOKEN`, puis `zabctl -i <nom> ...`
 ou `ZABCTL_INSTANCE=<nom>`.
+
+### Infomaniak (`ik`)
+
+`ik` vit dans son propre dépôt, [github.com/kallioli/ik-cli](https://github.com/kallioli/ik-cli)
+(releases Linux, macOS et Windows) :
+
+```bash
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/kallioli/ik-cli/releases/latest/download/ik-cli-installer.sh | sh
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/kallioli/ik-cli/releases/latest/download/ik-cli-installer.ps1 | iex"
+```
+
+Créez un jeton API dans le Manager Infomaniak, avec les scopes des produits voulus, et
+définissez, dans votre profil de shell ou un fichier `chmod 600` qu'il charge :
+
+```bash
+export INFOMANIAK_TOKEN=...                        # jamais dans le dépôt
+ik check
+```
+
+Plusieurs jetons : `INFOMANIAK_<NOM>_TOKEN`, puis `ik -p <nom> ...` ou `IK_PROFILE=<nom>`.
+`IK_ACCOUNT=<id>` fixe l'organisation par défaut (identifiants : `ik accounts`).
 
 ### GitLab et GitHub
 

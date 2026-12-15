@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "infomaniak",
+  "version": "0.1.0",
+  "description": "Domaines, DNS, mail, kDrive, Public Cloud, Swiss Backup, VOD, streaming, newsletter et le reste de l'API Infomaniak avec la CLI ik (dépôt github.com/kallioli/ik-cli), sortie compacte.",
+  "author": {
+    "name": "Kevin Allioli"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/kallioli/codemode-kit"
+}

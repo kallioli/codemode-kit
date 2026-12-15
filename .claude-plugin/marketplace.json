@@ -36,6 +36,11 @@
       "name": "jira",
       "source": "./plugins/jira",
       "description": "Tickets, sprints et epics Jira (Cloud ou auto-hébergé) avec jira-cli, colonnes choisies et listes bornées."
+    },
+    {
+      "name": "infomaniak",
+      "source": "./plugins/infomaniak",
+      "description": "Domaines, DNS, mail, kDrive, Public Cloud, Swiss Backup, VOD, streaming, newsletter et le reste de l'API Infomaniak avec la CLI ik (dépôt github.com/kallioli/ik-cli), sortie compacte."
     }
   ]
 }
