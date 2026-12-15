@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ghostbit",
+  "version": "0.1.0",
+  "description": "Partage chiffré de code, de fichiers et de secrets via la CLI gbit de Ghostbit.",
+  "author": {
+    "name": "Kevin Allioli"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/kallioli/codemode-kit"
+}

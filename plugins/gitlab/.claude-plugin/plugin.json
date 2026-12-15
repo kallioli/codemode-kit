@@ -1,0 +1,6 @@
+{
+  "name": "gitlab",
+  "version": "0.1.0",
+  "description": "Merge requests, pipelines et jobs GitLab avec glab, sorties compactes et journaux filtrés.",
+  "author": { "name": "Kevin Allioli" }
+}

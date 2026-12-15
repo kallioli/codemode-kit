@@ -1,0 +1,74 @@
+{
+  "name": "codemode-kit",
+  "interface": {
+    "displayName": "codemode-kit"
+  },
+  "plugins": [
+    {
+      "name": "codemode-core",
+      "description": "Skills transverses du kit, dont la méthode pour outiller un nouveau besoin.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codemode-core"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      }
+    },
+    {
+      "name": "ghostbit",
+      "description": "Partage chiffré de code, de fichiers et de secrets via la CLI gbit de Ghostbit.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ghostbit"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      }
+    },
+    {
+      "name": "zabbix",
+      "description": "Diagnostic, opérations et administration Zabbix avec la CLI zabctl (dépôt github.com/kallioli/zabctl), sortie compacte.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zabbix"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      }
+    },
+    {
+      "name": "gitlab",
+      "description": "Merge requests, pipelines et jobs GitLab avec glab, sorties compactes et journaux filtrés.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gitlab"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      }
+    },
+    {
+      "name": "github",
+      "description": "Pull requests, Actions et releases GitHub avec gh, sorties compactes et journaux filtrés.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/github"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      }
+    },
+    {
+      "name": "jira",
+      "description": "Tickets, sprints et epics Jira (Cloud ou auto-hébergé) avec jira-cli, colonnes choisies et listes bornées.",
+      "source": {
+        "source": "local",
+        "path": "./plugins/jira"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      }
+    }
+  ]
+}

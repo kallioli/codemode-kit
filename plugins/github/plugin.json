@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "github",
+  "version": "0.1.0",
+  "description": "Pull requests, Actions et releases GitHub avec gh, sorties compactes et journaux filtrés.",
+  "author": {
+    "name": "Kevin Allioli"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/kallioli/codemode-kit"
+}

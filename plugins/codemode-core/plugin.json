@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codemode-core",
+  "version": "0.1.0",
+  "description": "Skills transverses du kit, dont la méthode pour outiller un nouveau besoin.",
+  "author": {
+    "name": "Kevin Allioli"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/kallioli/codemode-kit"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "codemode-kit",
+  "owner": {
+    "name": "Kevin Allioli"
+  },
+  "metadata": {
+    "description": "Skills qui pilotent des outils CLI existants pour un usage efficace et économe en tokens."
+  },
+  "plugins": [
+    {
+      "name": "codemode-core",
+      "source": "./plugins/codemode-core",
+      "description": "Skills transverses du kit, dont la méthode pour outiller un nouveau besoin."
+    },
+    {
+      "name": "ghostbit",
+      "source": "./plugins/ghostbit",
+      "description": "Partage chiffré de code, de fichiers et de secrets via la CLI gbit de Ghostbit."
+    },
+    {
+      "name": "zabbix",
+      "source": "./plugins/zabbix",
+      "description": "Diagnostic, opérations et administration Zabbix avec la CLI zabctl (dépôt github.com/kallioli/zabctl), sortie compacte."
+    },
+    {
+      "name": "gitlab",
+      "source": "./plugins/gitlab",
+      "description": "Merge requests, pipelines et jobs GitLab avec glab, sorties compactes et journaux filtrés."
+    },
+    {
+      "name": "github",
+      "source": "./plugins/github",
+      "description": "Pull requests, Actions et releases GitHub avec gh, sorties compactes et journaux filtrés."
+    },
+    {
+      "name": "jira",
+      "source": "./plugins/jira",
+      "description": "Tickets, sprints et epics Jira (Cloud ou auto-hébergé) avec jira-cli, colonnes choisies et listes bornées."
+    }
+  ]
+}

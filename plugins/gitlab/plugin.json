@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gitlab",
+  "version": "0.1.0",
+  "description": "Merge requests, pipelines et jobs GitLab avec glab, sorties compactes et journaux filtrés.",
+  "author": {
+    "name": "Kevin Allioli"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/kallioli/codemode-kit"
+}

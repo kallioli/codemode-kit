@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "zabbix",
+  "version": "0.1.0",
+  "description": "Diagnostic, opérations et administration Zabbix avec la CLI zabctl (dépôt github.com/kallioli/zabctl), sortie compacte.",
+  "author": {
+    "name": "Kevin Allioli"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/kallioli/codemode-kit"
+}
