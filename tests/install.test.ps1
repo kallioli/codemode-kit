@@ -47,7 +47,7 @@ try {
   if ($rc -ne 0) { Get-Content "$T\out" | Select-Object -First 10 }
   Check 'kit cloned' { Test-Path "$K\.claude-plugin\marketplace.json" }
   Check 'claude marketplace added from the clone' { (& $calls) -contains "claude plugin marketplace add $K" }
-  Check 'claude plugins installed' { @((& $calls) -match '^claude plugin install .*@codemode-kit$').Count -eq 6 }
+  Check 'claude plugins installed' { @((& $calls) -match '^claude plugin install .*@codemode-kit$').Count -eq @(Get-ChildItem "$K\plugins" -Directory).Count }
   Check 'skills linked for codex' { (IsLink "$S\jira") -and ((Get-Item "$S\jira").Target -replace '\\$','') -eq "$K\plugins\jira\skills\jira" }
   Check 'annexes reachable' { Test-Path "$S\jira\windows.md" }
 

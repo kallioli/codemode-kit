@@ -36,7 +36,7 @@ run; rc=$?
 check "install exits 0" '[ $rc -eq 0 ]'
 check "kit cloned" '[ -f "$K/.claude-plugin/marketplace.json" ]'
 check "claude marketplace added from the clone" 'grep -qx "claude plugin marketplace add $K" "$T/calls"'
-check "claude plugins installed" '[ "$(grep -c "^claude plugin install .*@codemode-kit$" "$T/calls")" -eq 6 ]'
+check "claude plugins installed" '[ "$(grep -c "^claude plugin install .*@codemode-kit$" "$T/calls")" -eq "$(ls -d "$K"/plugins/*/ | wc -l)" ]'
 check "skills linked for codex" '[ -L "$S/jira" ] && [ "$(readlink "$S/jira")" = "$K/plugins/jira/skills/jira" ]'
 check "codex plugin only listed" '! grep "^codex plugin" "$T/calls" | grep -qv "plugin list$"'
 
