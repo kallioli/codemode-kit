@@ -1,14 +1,67 @@
-# codemode-kit
+<h1 align="center">codemode-kit</h1>
 
-Des skills qui apprennent à un agent de code à piloter des **outils en ligne de commande
-existants**, pour travailler vite et dépenser peu de tokens : pas de serveur MCP volumineux,
-pas de gros contenus recopiés dans la conversation, seulement des commandes courtes à sortie
-compacte.
+<p align="center">
+  <b>Des skills qui apprennent à votre agent de code à piloter des outils en ligne de commande.</b><br>
+  Des commandes courtes, des sorties compactes, moins de tokens dépensés.
+</p>
+
+<p align="center">
+  <a href="https://github.com/kallioli/codemode-kit/actions/workflows/checks.yml"><img src="https://github.com/kallioli/codemode-kit/actions/workflows/checks.yml/badge.svg" alt="Contrôles"></a>
+  <a href="https://github.com/kallioli/codemode-kit/releases/latest"><img src="https://img.shields.io/github/v/release/kallioli/codemode-kit" alt="Dernière version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue" alt="Licence MIT"></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/standard-Agent%20Skills-8A2BE2" alt="Standard Agent Skills"></a>
+</p>
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kallioli/codemode-kit/main/install.sh | sh
+```
+
+## Pourquoi
+
+Un agent de code qui interroge Jira, GitLab ou Zabbix par un serveur MCP ou par l'API brute
+reçoit des réponses JSON complètes : il paie en tokens des milliers de champs qu'il ne lit pas.
+Les bonnes CLI existent déjà. Il manque à l'agent de savoir lesquelles appeler, avec quelles
+options, et quels pièges éviter. C'est ce qu'apporte chaque skill du kit.
+
+Quelques mesures relevées en écrivant les skills (détail dans [`docs/tools.md`](docs/tools.md)) :
+
+| Demande | Sortie brute | Avec la skill |
+|---|---|---|
+| Trois merge requests GitLab | 8,9 Ko de JSON | 250 octets |
+| Journaux de trois jobs GitHub Actions en échec | 81 Ko | 18 lignes, avec la cause |
+| Un ticket Jira commenté | 9,8 Ko | 1,9 Ko |
+| Trente tickets Jira | plusieurs Ko par ticket en JSON | 2 Ko en tout |
+
+## Ce que fait une skill
+
+- **Elle choisit l'outil** : une CLI officielle ou maintenue quand elle existe, sinon un outil
+  Rust écrit pour le kit et publié à part ([`zabctl`](https://github.com/kallioli/zabctl),
+  [`ik`](https://github.com/kallioli/ik-cli)).
+- **Elle borne les sorties** : colonnes choisies, listes limitées, journaux réduits aux lignes
+  d'erreur.
+- **Elle protège les secrets** : un jeton ou un mot de passe ne passe jamais par la
+  conversation ; l'agent ne l'affiche pas, ne le demande pas, ne l'écrit pas.
+- **Elle encadre les écritures** : lecture libre, écriture sur demande explicite, simulation
+  avant les changements en masse.
+- **Elle est testée** : chaque skill est écrite à partir de scénarios joués sur un agent neuf,
+  d'abord sans elle, puis avec, jusqu'à ce que tous passent.
 
 Les skills suivent le standard ouvert [Agent Skills](https://agentskills.io) : elles marchent
 avec **Claude Code**, **Codex** (OpenAI) et tout agent qui lit `~/.agents/skills/` (Gemini CLI,
 Copilot CLI, Cursor...). Seule la description de chaque skill reste dans le contexte ; le
-détail n'est lu qu'au moment où l'agent en a besoin. Licence MIT.
+détail n'est lu qu'au moment où l'agent en a besoin.
+
+## Plugins
+
+| Plugin | Outil piloté | Ce que l'agent sait faire |
+|---|---|---|
+| `ghostbit` | `gbit` | Partager du code, des fichiers ou des secrets par un lien chiffré de bout en bout, sans que le secret passe par son contexte. |
+| `zabbix` | [`zabctl`](https://github.com/kallioli/zabctl) | Diagnostiquer (problèmes, historique des métriques), acquitter, poser une maintenance, administrer hôtes, groupes, templates, macros, proxys et utilisateurs. |
+| `infomaniak` | [`ik`](https://github.com/kallioli/ik-cli) | Lire domaines, DNS, mail, kDrive, Public Cloud, Swiss Backup, VOD, streaming et newsletter ; modifier le DNS, les alias et les redirections mail ; trouver toute opération de l'API hors ligne. |
+| `gitlab` | `glab` | Suivre merge requests, pipelines, issues et releases ; lire un journal de job réduit aux lignes d'erreur. |
+| `github` | `gh` | Suivre pull requests, runs d'Actions, releases et secrets ; lire un journal réduit aux lignes d'erreur. |
+| `jira` | `jira-cli` | Chercher des tickets en JQL, les lire, les déplacer, les assigner, les commenter ; sprints et epics. Jira Cloud ou auto-hébergé. |
+| `codemode-core` | (aucun) | Ajouter un outil au kit en suivant la méthode : skill `new-tool`. |
 
 ## Règles du kit
 
@@ -21,18 +74,6 @@ détail n'est lu qu'au moment où l'agent en a besoin. Licence MIT.
 3. **Linux et macOS d'abord** ; Windows s'adapte (fichier `windows.md` quand c'est utile).
 4. **Aucun secret dans le dépôt**, ni URL d'instance dans la configuration. Les identifiants
    viennent de la connexion propre à chaque CLI ou d'une variable d'environnement.
-
-## Plugins
-
-| Plugin | Contenu |
-|---|---|
-| `ghostbit` | Partage chiffré de bout en bout (code, fichiers, secrets, contexte entre sessions) avec la CLI `gbit`. Un secret ne passe jamais par le contexte de l'agent. |
-| `zabbix` | Supervision et administration Zabbix avec [`zabctl`](https://github.com/kallioli/zabctl), CLI Rust à sortie compacte publiée à part : problèmes, historique, acquittements, maintenances, hôtes, groupes, templates, macros, proxys, utilisateurs, import et export (parité avec zabbix-cli). |
-| `infomaniak` | Domaines, DNS, mail, kDrive, Public Cloud, Swiss Backup, VOD, streaming, newsletter et le reste de l'API Infomaniak avec [`ik`](https://github.com/kallioli/ik-cli), CLI Rust à sortie compacte publiée à part, avec un catalogue hors ligne des opérations de l'API. |
-| `gitlab` | Merge requests, pipelines et journaux de jobs, issues, releases avec `glab` : champs choisis, journaux réduits aux lignes d'erreur. |
-| `github` | Pull requests, runs d'Actions et leurs journaux, releases, secrets avec `gh` : champs choisis, journaux réduits aux lignes d'erreur. |
-| `jira` | Tickets, transitions, commentaires, sprints et epics Jira (Cloud ou auto-hébergé) avec `jira-cli` : colonnes choisies, listes bornées, JQL. |
-| `codemode-core` | Skill `new-tool` : la méthode pour ajouter un outil au kit. |
 
 ## Installation
 
