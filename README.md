@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/logo.svg" width="120" alt="Logo de codemode-kit"></p>
+
 <h1 align="center">codemode-kit</h1>
 
 <p align="center">

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">codemode-kit</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2540"/>
+      <stop offset="1" stop-color="#0b1020"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="55.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <!-- prompt -->
+  <path d="M58 84 L104 128 L58 172" fill="none" stroke="url(#accent)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- a long answer shrinking to a short one -->
+  <rect x="128" y="75" width="76" height="18" rx="9" fill="#ffffff" fill-opacity="0.16"/>
+  <rect x="128" y="119" width="52" height="18" rx="9" fill="#ffffff" fill-opacity="0.38"/>
+  <rect x="128" y="163" width="28" height="18" rx="9" fill="url(#accent)"/>
+</svg>
